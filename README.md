@@ -18,9 +18,9 @@ CoachKtool follows current Champion Select picks and hovers. It does not lock ch
 
 ## Standalone Windows companion (experimental branch)
 
-The [`standalone-exe` branch](https://github.com/S0nna/coachKtool/tree/standalone-exe) provides a Windows x64 bundle with both `CoachKtool.exe` and the Firefox add-on. Download the single ZIP from the [standalone companion release](https://github.com/S0nna/coachKtool/releases/tag/v1.0.5-exe.2) and extract it. Double-click the EXE and keep its window open while drafting. In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `Firefox-Add-on/manifest.json` from the extracted bundle. The add-on then connects to the EXE over the same `127.0.0.1:32145` API, without needing an add-on update. Temporary add-ons must be loaded again after restarting Firefox.
+The [`standalone-exe` branch](https://github.com/S0nna/coachKtool/tree/standalone-exe) provides a Windows x64 companion with a system tray icon. Download `CoachKtool.exe` from the [standalone companion release](https://github.com/S0nna/coachKtool/releases/tag/v1.0.5-exe.2). Right-click its tray icon to restart it, open Coach K's drafting page, enable **Start with Windows**, or exit. It serves the same local API on `127.0.0.1:32145`, so the version 1.0.5 browser add-on works without changes. GitHub also provides source-code ZIP and tar.gz downloads for the release tag.
 
-The executable is currently unsigned, so Windows may show its usual downloaded-app warning. To build it from source on Windows x64, install Node.js 26.9 or newer from [nodejs.org](https://nodejs.org/en/download/) and run `powershell -ExecutionPolicy Bypass -File scripts/build-windows-exe.ps1`. The build uses Node's single-executable feature and has no npm dependencies.
+The executable is currently unsigned, so Windows may show its usual downloaded-app warning. To build it from source on Windows x64, install Node.js 26.9 or newer and the .NET 10 SDK, then run `powershell -ExecutionPolicy Bypass -File scripts/build-windows-exe.ps1`. The script creates the hidden local service and bundles it into the tray app; no npm dependencies are needed.
 
 ## Install and start the local service
 

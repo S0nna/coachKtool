@@ -1,7 +1,7 @@
 {
   "main": "server.mjs",
   "mainFormat": "module",
-  "output": "dist/CoachKtool.exe",
+  "output": "dist/CoachKtool-Service.exe",
   "disableExperimentalSEAWarning": true,
   "useSnapshot": false,
   "useCodeCache": false

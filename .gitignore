@@ -1,5 +1,7 @@
 node_modules/
 dist/
+windows-tray/bin/
+windows-tray/obj/
 .env
 .env.*
 !.env.example
