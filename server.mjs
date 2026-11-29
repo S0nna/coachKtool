@@ -139,6 +139,11 @@ function inferEnemyBotLane(candidates, result, claimedRoles, tagsById) {
   }
   return inferred;
 }
+function websiteChampionName(name) {
+  if (name === "Yuumi") return "Parasite";
+  if (name === "Nunu & Willump") return "Nunu";
+  return name;
+}
 function teamByRole(session, key, names, tagsById, inferBotLane = false) {
   const result = { bottom: null, utility: null, jungle: null };
   const claimedRoles = new Set();
@@ -164,7 +169,12 @@ function teamByRole(session, key, names, tagsById, inferBotLane = false) {
     });
   }
   const estimated = inferBotLane ? inferEnemyBotLane(candidates, result, claimedRoles, tagsById) : false;
-  return { ...result, estimated };
+  return {
+    bottom: result.bottom && { ...result.bottom, name: websiteChampionName(result.bottom.name) },
+    utility: result.utility && { ...result.utility, name: websiteChampionName(result.utility.name) },
+    jungle: result.jungle && { ...result.jungle, name: websiteChampionName(result.jungle.name) },
+    estimated,
+  };
 }
 async function currentDraft() {
   const file = lockfilePath();
