@@ -16,6 +16,12 @@ Download the latest source from the public [CoachKtool GitHub repository](https:
 
 CoachKtool follows current Champion Select picks and hovers. It does not lock champions, ban, or otherwise control the game client.
 
+## Standalone Windows companion (experimental branch)
+
+The [`standalone-exe` branch](https://github.com/S0nna/coachKtool/tree/standalone-exe) provides a Windows x64 executable so users do not need to install Node.js or launch `start.cmd`. Download `CoachKtool.exe` from the [standalone companion release](https://github.com/S0nna/coachKtool/releases/tag/v1.0.5-exe.1) and double-click it; keep its window open while drafting. It serves the same local API on `127.0.0.1:32145`, so the existing version 1.0.5 browser add-on can connect without changes.
+
+The executable is currently unsigned, so Windows may show its usual downloaded-app warning. To build it from source on Windows x64, install Node.js 26.9 or newer from [nodejs.org](https://nodejs.org/en/download/) and run `powershell -ExecutionPolicy Bypass -File scripts/build-windows-exe.ps1`. The build uses Node's single-executable feature and has no npm dependencies.
+
 ## Install and start the local service
 
 1. Install Node.js 20 or newer.
